@@ -861,8 +861,7 @@ body::after {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  justify-content: center;
-  gap: .9375rem
+  gap: 1.5625rem
 }
 .sign-in__button.button--white,
 .sign-up__button.button--white {
