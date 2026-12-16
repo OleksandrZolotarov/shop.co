@@ -8783,36 +8783,53 @@
         if (closeButton && upperHeader) closeButton.addEventListener("click", (function() {
             upperHeader.style.display = "none";
         }));
-    }));
-    document.addEventListener("DOMContentLoaded", (function() {
         const passwordInput = document.getElementById("password-sign-up");
         const confirmPasswordInput = document.getElementById("confirm-password-sign-up");
         const togglePasswordButton = document.querySelector(".sign-up__show-password-button");
         const toggleConfirmPasswordButton = document.querySelector(".sign-up__show-confirm-password-button");
-        const matchMessage = document.createElement("div");
-        matchMessage.classList.add("match-message");
-        matchMessage.textContent = "Passwords do not match!";
-        confirmPasswordInput.parentElement.appendChild(matchMessage);
-        function togglePasswordVisibility(input, button) {
-            const isPassword = input.type === "password";
-            input.type = isPassword ? "text" : "password";
-            button.classList.toggle("show-password", !isPassword);
-        }
-        function checkPasswordsMatch() {
-            if (confirmPasswordInput.value && passwordInput.value !== confirmPasswordInput.value) {
-                confirmPasswordInput.classList.add("password-mismatch");
-                matchMessage.style.display = "block";
-            } else {
-                confirmPasswordInput.classList.remove("password-mismatch");
-                matchMessage.style.display = "none";
+        if (passwordInput && confirmPasswordInput && togglePasswordButton && toggleConfirmPasswordButton) {
+            const matchMessage = document.createElement("div");
+            matchMessage.classList.add("match-message");
+            matchMessage.textContent = "Passwords do not match!";
+            confirmPasswordInput.parentElement.appendChild(matchMessage);
+            function togglePasswordVisibility(input, button) {
+                const isPassword = input.type === "password";
+                input.type = isPassword ? "text" : "password";
+                button.classList.toggle("show-password", !isPassword);
             }
+            function checkPasswordsMatch() {
+                if (confirmPasswordInput.value && passwordInput.value !== confirmPasswordInput.value) {
+                    confirmPasswordInput.classList.add("password-mismatch");
+                    matchMessage.style.display = "block";
+                } else {
+                    confirmPasswordInput.classList.remove("password-mismatch");
+                    matchMessage.style.display = "none";
+                }
+            }
+            togglePasswordButton.addEventListener("click", (() => togglePasswordVisibility(passwordInput, togglePasswordButton)));
+            toggleConfirmPasswordButton.addEventListener("click", (() => togglePasswordVisibility(confirmPasswordInput, toggleConfirmPasswordButton)));
+            confirmPasswordInput.addEventListener("input", checkPasswordsMatch);
+            passwordInput.addEventListener("input", checkPasswordsMatch);
         }
-        togglePasswordButton.addEventListener("click", (() => togglePasswordVisibility(passwordInput, togglePasswordButton)));
-        toggleConfirmPasswordButton.addEventListener("click", (() => togglePasswordVisibility(confirmPasswordInput, toggleConfirmPasswordButton)));
-        confirmPasswordInput.addEventListener("input", checkPasswordsMatch);
-        passwordInput.addEventListener("input", checkPasswordsMatch);
+        adjustCounterBorders();
     }));
     document.addEventListener("click", documentAction);
+    function checkIfCartIsEmpty() {
+        const cartContainer = document.querySelector(".cart__body-cards");
+        const summaryBlock = document.querySelector(".cart__body-summary");
+        const emptyMessage = document.querySelector(".cart__empty-message");
+        if (!cartContainer || !summaryBlock || !emptyMessage) return;
+        const hasItems = cartContainer.querySelector(".cart__body-card");
+        if (!hasItems) {
+            cartContainer.style.display = "none";
+            summaryBlock.style.display = "none";
+            emptyMessage.style.display = "flex";
+        } else {
+            cartContainer.style.display = "";
+            summaryBlock.style.display = "";
+            emptyMessage.style.display = "none";
+        }
+    }
     function documentAction(e) {
         const targetElement = e.target;
         if (targetElement.closest(".cart-card__delete-button")) {
@@ -8822,22 +8839,6 @@
                 checkIfCartIsEmpty();
             }
             return;
-        }
-        function checkIfCartIsEmpty() {
-            const cartContainer = document.querySelector(".cart__body-cards");
-            const summaryBlock = document.querySelector(".cart__body-summary");
-            const emptyMessage = document.querySelector(".cart__empty-message");
-            if (!cartContainer || !summaryBlock || !emptyMessage) return;
-            const hasItems = cartContainer.querySelector(".cart__body-card");
-            if (!hasItems) {
-                cartContainer.style.display = "none";
-                summaryBlock.style.display = "none";
-                emptyMessage.style.display = "flex";
-            } else {
-                cartContainer.style.display = "";
-                summaryBlock.style.display = "";
-                emptyMessage.style.display = "none";
-            }
         }
     }
     function adjustCounterBorders() {
@@ -8850,7 +8851,6 @@
         }
     }
     window.addEventListener("resize", adjustCounterBorders);
-    document.addEventListener("DOMContentLoaded", adjustCounterBorders);
     window["FLS"] = true;
     addTouchClass();
     addLoadedClass();
